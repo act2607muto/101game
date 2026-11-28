@@ -312,16 +312,27 @@ button:disabled{opacity:.45;cursor:not-allowed;}
 .pc-red{color:#e0533d;}
 .pc-ink{color:#ead2a4;}
 .pc-jk{color:#f0c46c;}
-.pc-idx{position:absolute;top:11px;left:12px;display:flex;flex-direction:column;align-items:center;font-size:24px;}
-.pc-idx small{font-size:14px;margin-top:2px;}
-.pc-idx.b{top:auto;left:auto;bottom:11px;right:12px;transform:rotate(180deg);}
-.pc-md .pc-idx{top:9px;left:10px;font-size:20px;}.pc-md .pc-idx.b{top:auto;left:auto;bottom:9px;right:10px;}
-.pc-md .pc-idx small{font-size:12px;}
+.pc-idx{position:absolute;top:10px;left:10px;width:20px;display:flex;flex-direction:column;align-items:center;font-size:19px;letter-spacing:-.04em;}
+.pc-idx small{font-size:12px;margin-top:2px;}
+.pc-idx.b{top:auto;left:auto;bottom:10px;right:10px;transform:rotate(180deg);}
+.pc-md .pc-idx{top:8px;left:8px;width:16px;font-size:15px;}.pc-md .pc-idx.b{top:auto;left:auto;bottom:8px;right:8px;}
+.pc-md .pc-idx small{font-size:10px;}
 .pc-sm .pc-idx,.pc-s .pc-idx{display:none;}
 .pc-mid{display:flex;flex-direction:column;align-items:center;font-size:52px;text-shadow:0 0 18px currentColor;}
 .pc-ink .pc-mid{background:linear-gradient(180deg,#fbe7b8,#b98a42);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px rgba(233,190,110,.35));}
 .pc-md .pc-mid{font-size:40px;}
 .pc-sm .pc-mid{font-size:20px;}.pc-s .pc-mid{font-size:24px;}
+/* 2–10 show as many suit marks as their number, laid out like a printed deck; J Q K show their letter in a frame */
+.pc-pips{position:absolute;inset:0;}
+.pc-pip{position:absolute;font-size:16px;line-height:1;text-shadow:0 0 8px currentColor;}
+.pc-ink .pc-pip{color:#e3c27f;text-shadow:0 0 6px rgba(233,190,110,.35);}
+.pc-md .pc-pip{font-size:13px;}
+.pc-lg.pc-num .pc-mid,.pc-md.pc-num .pc-mid{display:none;}
+.pc-lg.pc-face .pc-r,.pc-md.pc-face .pc-r{display:block;font-size:50px;margin-bottom:4px;}
+.pc-md.pc-face .pc-r{font-size:40px;}
+.pc-lg.pc-face .pc-mid{font-size:24px;}.pc-md.pc-face .pc-mid{font-size:19px;}
+.pc-lg.pc-face::before,.pc-md.pc-face::before{content:"";position:absolute;inset:24px 30px;border:1px solid rgba(201,161,96,.55);border-radius:3px;}
+.pc-md.pc-face::before{inset:20px 24px;}
 .pc-r{display:none;}
 .pc-sm .pc-r,.pc-s .pc-r{display:block;font-size:20px;margin-bottom:3px;}
 .pc-s .pc-r{font-size:24px;}
@@ -480,7 +491,7 @@ button:disabled{opacity:.45;cursor:not-allowed;}
   <div style="display:flex;justify-content:center;gap:18px;padding-top:10px;">
     <sc-for list="{{ hand }}" as="c" hint-placeholder-count="2">
       <button sc-camel-on-click="{{ c.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:0;cursor:pointer;transform:translateY({{ c.lift }});transition:transform .18s;">
-        <div class="pc pc-lg {{ c.cls }}" style="outline:2px solid {{ c.ring }};outline-offset:3px;transition:outline-color .18s;"><sc-if value="{{ c.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ c.rank }}<small>{{ c.suit }}</small></span><span class="pc-idx b">{{ c.rank }}<small>{{ c.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ c.rank }}</span>{{ c.suit }}</span></sc-if><sc-if value="{{ c.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
+        <div class="pc pc-lg {{ c.cls }}" style="outline:2px solid {{ c.ring }};outline-offset:3px;transition:outline-color .18s;"><sc-if value="{{ c.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ c.rank }}<small>{{ c.suit }}</small></span><span class="pc-idx b">{{ c.rank }}<small>{{ c.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ c.rank }}</span>{{ c.suit }}</span><span class="pc-pips"><sc-for list="{{ c.pips }}" as="q" hint-placeholder-count="0"><span class="pc-pip" style="left:{{ q.x }};top:{{ q.y }};transform:translate(-50%,-50%) rotate({{ q.r }});">{{ q.s }}</span></sc-for></span></sc-if><sc-if value="{{ c.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
         <span style="font-size:13px;color:#e1ad66;">{{ c.short }}</span>
       </button>
     </sc-for>
@@ -529,7 +540,7 @@ button:disabled{opacity:.45;cursor:not-allowed;}
 <div data-screen-label="05 勝敗" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center;font-family:'Noto Serif JP',serif;">
   <div style="font-size:12px;letter-spacing:.3em;color:#e1ad66;">GAME OVER</div>
   <sc-if value="{{ isLose }}" hint-placeholder-val="{{ false }}">
-    <div class="pc pc-md {{ ev.card.cls }}"><sc-if value="{{ ev.card.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ ev.card.rank }}<small>{{ ev.card.suit }}</small></span><span class="pc-idx b">{{ ev.card.rank }}<small>{{ ev.card.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ ev.card.rank }}</span>{{ ev.card.suit }}</span></sc-if><sc-if value="{{ ev.card.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
+    <div class="pc pc-md {{ ev.card.cls }}"><sc-if value="{{ ev.card.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ ev.card.rank }}<small>{{ ev.card.suit }}</small></span><span class="pc-idx b">{{ ev.card.rank }}<small>{{ ev.card.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ ev.card.rank }}</span>{{ ev.card.suit }}</span><span class="pc-pips"><sc-for list="{{ ev.card.pips }}" as="q" hint-placeholder-count="0"><span class="pc-pip" style="left:{{ q.x }};top:{{ q.y }};transform:translate(-50%,-50%) rotate({{ q.r }});">{{ q.s }}</span></sc-for></span></sc-if><sc-if value="{{ ev.card.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
     <div style="font-family:'Noto Sans JP',sans-serif;font-size:76px;line-height:1;font-feature-settings:'tnum';">{{ ev.after }}</div>
     <div style="font-size:14px;color:#b9b4b2;">{{ ev.before }} に {{ ev.cardName }}（{{ ev.head }}）で101を超えました</div>
     <div style="font-size:26px;">{{ resName }} さんの負け</div>
@@ -637,6 +648,10 @@ button:disabled{opacity:.45;cursor:not-allowed;}
 <script type="text/x-dc" data-dc-script="">
 const SUITS=[['♠','#201f1d'],['♥','#9e3a2e'],['♦','#9e3a2e'],['♣','#201f1d']];
 const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+// where the suit marks of 2–10 sit on a card face, as [left%, top%]; marks below the middle are drawn upside down, as on a printed deck
+const PIPS=(()=>{const L=36,C=50,R=64,T=21,B=79,m=(T+B)/2,q1=T+(B-T)/3,q3=T+2*(B-T)/3,c4=[[L,T],[R,T],[L,B],[R,B]],six=[...c4,[L,m],[R,m]];
+  return {'2':[[C,T],[C,B]],'3':[[C,T],[C,m],[C,B]],'4':c4,'5':[...c4,[C,m]],'6':six,'7':[...six,[C,(T+m)/2]],'8':[...six,[C,(T+m)/2],[C,(m+B)/2]],
+    '9':[...c4,[L,q1],[R,q1],[L,q3],[R,q3],[C,m]],'10':[...c4,[L,q1],[R,q1],[L,q3],[R,q3],[C,(T+q1)/2],[C,(q3+B)/2]]};})();
 const FIX={'2':2,'3':3,'4':4,'6':6,'7':7,'J':10,'Q':20,'K':30,'JK':50};
 const DESC={A:'+1 か +11 を選ぶ','5':'パス か +5 を選ぶ','8':'スキップ か +8 を選ぶ','9':'リバース か +9 を選ぶ','10':'+10 か −10 を選ぶ',J:'+10',Q:'+20',K:'+30',JK:'+50／合計100なら即勝利'};
 const SHORT={A:'+1/+11','5':'パス/+5','8':'スキップ/+8','9':'リバース/+9','10':'±10',JK:'+50'};
@@ -1077,7 +1092,7 @@ class Component extends DCLogic {
     const s=this.state,g=s.g,set=o=>()=>this.setState(o);
     const gold='#e1ad66',line='rgba(243,242,242,.16)';
     const o=optsOf(g),inRoom=s.phase==='room'&&!!g,offs=offList(o);
-    const cardOf=c=>c?{rank:c.rank==='JK'?'JOKER':c.rank,suit:c.suit,color:c.color,isJoker:c.rank==='JK',notJoker:c.rank!=='JK',cls:c.rank==='JK'?'pc-jk':(c.suit==='♥'||c.suit==='♦')?'pc-red':'pc-ink',short:short(c.rank,o)}:{};
+    const cardOf=c=>c?{rank:c.rank==='JK'?'JOKER':c.rank,suit:c.suit,color:c.color,isJoker:c.rank==='JK',notJoker:c.rank!=='JK',cls:(c.rank==='JK'?'pc-jk':(c.suit==='♥'||c.suit==='♦')?'pc-red':'pc-ink')+(PIPS[c.rank]?' pc-num':'JQK'.includes(c.rank)?' pc-face':''),pips:(PIPS[c.rank]||[]).map(([x,y])=>({x:x+'%',y:y+'%',r:y>50?'180deg':'0deg',s:c.suit})),short:short(c.rank,o)}:{};
     const players=g?g.players:[];
     const meIdx=players.findIndex(p=>p.id===this.me),meP=players[meIdx];
     const playing=!!g&&g.status==='playing';
