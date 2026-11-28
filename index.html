@@ -30,7 +30,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;dis
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Lora:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;600&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Lora:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;600&family=Shippori+Mincho:wght@800&display=swap">
 <script src="js/vendor/react.production.min.js"></script>
 <script src="js/vendor/react-dom.production.min.js"></script>
 <script src="js/dc-runtime.js"></script>
@@ -299,6 +299,36 @@ body{margin:0;background:#141211;}
 a{color:#e1ad66;}a:hover{color:#facb8d;}
 input:focus-visible,button:focus-visible{outline:2px solid #e1ad66;outline-offset:2px;}
 button:disabled{opacity:.45;cursor:not-allowed;}
+
+/* — playing cards (漆と金箔): black lacquer face, gold frame; ♠♣ in gold leaf, ♥♦ in vermilion — */
+.pc{position:relative;flex:none;display:flex;align-items:center;justify-content:center;line-height:1;overflow:hidden;border-radius:9px;
+  background:radial-gradient(120% 90% at 30% 15%,#2b2422 0,#120f0e 70%);font-family:'Shippori Mincho','Noto Serif JP',serif;font-weight:800;
+  box-shadow:inset 0 0 0 1px #6b5230,inset 0 0 0 4px #120f0e,inset 0 0 0 5px #c9a160,0 10px 24px rgba(0,0,0,.55);}
+.pc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,236,200,.10) 48%,transparent 60%);}
+.pc-lg{width:104px;height:148px;}
+.pc-md{width:84px;height:120px;}
+.pc-sm{width:52px;height:74px;border-radius:6px;box-shadow:inset 0 0 0 1px #c9a160,0 4px 10px rgba(0,0,0,.5);}
+.pc-s{width:60px;height:86px;border-radius:7px;}
+.pc-red{color:#e0533d;}
+.pc-ink{color:#ead2a4;}
+.pc-jk{color:#f0c46c;}
+.pc-idx{position:absolute;top:11px;left:12px;display:flex;flex-direction:column;align-items:center;font-size:24px;}
+.pc-idx small{font-size:14px;margin-top:2px;}
+.pc-idx.b{top:auto;left:auto;bottom:11px;right:12px;transform:rotate(180deg);}
+.pc-md .pc-idx{top:9px;left:10px;font-size:20px;}.pc-md .pc-idx.b{top:auto;left:auto;bottom:9px;right:10px;}
+.pc-md .pc-idx small{font-size:12px;}
+.pc-sm .pc-idx,.pc-s .pc-idx{display:none;}
+.pc-mid{display:flex;flex-direction:column;align-items:center;font-size:52px;text-shadow:0 0 18px currentColor;}
+.pc-ink .pc-mid{background:linear-gradient(180deg,#fbe7b8,#b98a42);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px rgba(233,190,110,.35));}
+.pc-md .pc-mid{font-size:40px;}
+.pc-sm .pc-mid{font-size:20px;}.pc-s .pc-mid{font-size:24px;}
+.pc-r{display:none;}
+.pc-sm .pc-r,.pc-s .pc-r{display:block;font-size:20px;margin-bottom:3px;}
+.pc-s .pc-r{font-size:24px;}
+.pc-jkw{writing-mode:vertical-rl;letter-spacing:.1em;font-size:24px;background:linear-gradient(180deg,#fbe7b8,#b98a42);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.pc-md .pc-jkw{font-size:19px;}.pc-s .pc-jkw{font-size:13px;}.pc-sm .pc-jkw{font-size:11px;}
+.pc-back{background:radial-gradient(circle at 50% 50%,transparent 5px,#c9a160 5px 6px,transparent 6px) 0 0/12px 12px,radial-gradient(circle at 50% 50%,transparent 5px,#c9a160 5px 6px,transparent 6px) 6px 6px/12px 12px,#120f0e;
+  box-shadow:inset 0 0 0 3px #120f0e,inset 0 0 0 4px #c9a160,3px 3px 0 -1px #0e0c0b,3px 3px 0 0 rgba(201,161,96,.5);}
 </style>
 </helmet>
 <div data-screen-label="101 Online" style="max-width:430px;min-height:100vh;margin:0 auto;background:#1b1918;color:#f3f2f2;font-family:'Noto Serif JP',serif;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(243,242,242,.08);">
@@ -416,7 +446,7 @@ button:disabled{opacity:.45;cursor:not-allowed;}
   </div>
   <div style="display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:10px;padding:16px 0 12px;border-top:1px solid rgba(243,242,242,.16);border-bottom:1px solid rgba(243,242,242,.16);">
     <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-      <div style="width:52px;height:74px;border-radius:4px;border:1px solid #e1ad66;background:repeating-linear-gradient(45deg,#2a2523 0 4px,#221e1c 4px 8px);box-shadow:3px 3px 0 -1px #1b1918,3px 3px 0 0 rgba(225,173,102,.5);"></div>
+      <div class="pc pc-sm pc-back"></div>
       <div style="font-size:11px;color:#b9b4b2;">山札 {{ deckCount }}</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;">
@@ -426,7 +456,7 @@ button:disabled{opacity:.45;cursor:not-allowed;}
       <div style="width:100%;display:flex;justify-content:space-between;font-size:10px;color:#9b9797;margin-top:4px;font-feature-settings:'tnum';"><span>0</span><span>101まで あと {{ toGo }}</span><span>101</span></div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-      <sc-if value="{{ hasTop }}" hint-placeholder-val="{{ false }}"><div style="width:52px;height:74px;border-radius:4px;background:#f3f2f2;color:{{ top.color }};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans JP',sans-serif;line-height:1;"><span style="font-size:20px;">{{ top.rank }}</span><span style="font-size:16px;">{{ top.suit }}</span></div></sc-if>
+      <sc-if value="{{ hasTop }}" hint-placeholder-val="{{ false }}"><div class="pc pc-sm {{ top.cls }}"><sc-if value="{{ top.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ top.rank }}<small>{{ top.suit }}</small></span><span class="pc-idx b">{{ top.rank }}<small>{{ top.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ top.rank }}</span>{{ top.suit }}</span></sc-if><sc-if value="{{ top.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div></sc-if>
       <sc-if value="{{ noTop }}" hint-placeholder-val="{{ true }}"><div style="width:52px;height:74px;border-radius:4px;border:1px dashed rgba(243,242,242,.25);"></div></sc-if>
       <div style="font-size:11px;color:#b9b4b2;">捨て札</div>
     </div>
@@ -450,11 +480,7 @@ button:disabled{opacity:.45;cursor:not-allowed;}
   <div style="display:flex;justify-content:center;gap:18px;padding-top:10px;">
     <sc-for list="{{ hand }}" as="c" hint-placeholder-count="2">
       <button sc-camel-on-click="{{ c.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:0;cursor:pointer;transform:translateY({{ c.lift }});transition:transform .18s;">
-        <div style="width:104px;height:148px;border-radius:7px;background:#f3f2f2;color:{{ c.color }};box-shadow:0 0 0 2px {{ c.ring }},0 10px 24px rgba(0,0,0,.4);position:relative;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans JP',sans-serif;">
-          <span style="position:absolute;top:8px;left:10px;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:22px;">{{ c.rank }}<span style="font-size:15px;">{{ c.suit }}</span></span>
-          <sc-if value="{{ c.notJoker }}" hint-placeholder-val="{{ true }}"><span style="font-size:54px;">{{ c.suit }}</span></sc-if>
-          <sc-if value="{{ c.isJoker }}" hint-placeholder-val="{{ false }}"><span style="font-size:20px;letter-spacing:.12em;border-top:1px solid #b68235;border-bottom:1px solid #b68235;padding:4px 0;">JOKER</span></sc-if>
-        </div>
+        <div class="pc pc-lg {{ c.cls }}" style="outline:2px solid {{ c.ring }};outline-offset:3px;transition:outline-color .18s;"><sc-if value="{{ c.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ c.rank }}<small>{{ c.suit }}</small></span><span class="pc-idx b">{{ c.rank }}<small>{{ c.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ c.rank }}</span>{{ c.suit }}</span></sc-if><sc-if value="{{ c.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
         <span style="font-size:13px;color:#e1ad66;">{{ c.short }}</span>
       </button>
     </sc-for>
@@ -484,7 +510,7 @@ button:disabled{opacity:.45;cursor:not-allowed;}
   <div style="width:100%;display:flex;flex-direction:column;gap:14px;padding:22px 18px 26px;background:#262322;border-top:1px solid #e1ad66;font-family:'Noto Serif JP',serif;">
     <sc-if value="{{ chFromDeck }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#e1ad66;letter-spacing:.1em;">山札から引いたカード</div></sc-if>
     <div style="display:flex;align-items:center;gap:16px;">
-      <div style="width:60px;height:86px;border-radius:5px;background:#f3f2f2;color:{{ ch.color }};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans JP',sans-serif;line-height:1;"><span style="font-size:26px;">{{ ch.rank }}</span><span style="font-size:20px;">{{ ch.suit }}</span></div>
+      <div class="pc pc-s {{ ch.cls }}"><sc-if value="{{ ch.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ ch.rank }}<small>{{ ch.suit }}</small></span><span class="pc-idx b">{{ ch.rank }}<small>{{ ch.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ ch.rank }}</span>{{ ch.suit }}</span></sc-if><sc-if value="{{ ch.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
       <div style="display:flex;flex-direction:column;gap:4px;"><div style="font-size:18px;">どちらにしますか？</div><div style="font-size:13px;color:#b9b4b2;">{{ chDesc }}　現在の合計 {{ total }}</div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -503,14 +529,14 @@ button:disabled{opacity:.45;cursor:not-allowed;}
 <div data-screen-label="05 勝敗" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center;font-family:'Noto Serif JP',serif;">
   <div style="font-size:12px;letter-spacing:.3em;color:#e1ad66;">GAME OVER</div>
   <sc-if value="{{ isLose }}" hint-placeholder-val="{{ false }}">
-    <div style="width:84px;height:120px;border-radius:6px;background:#f3f2f2;color:{{ ev.card.color }};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans JP',sans-serif;line-height:1;"><span style="font-size:30px;">{{ ev.card.rank }}</span><span style="font-size:24px;">{{ ev.card.suit }}</span></div>
+    <div class="pc pc-md {{ ev.card.cls }}"><sc-if value="{{ ev.card.notJoker }}" hint-placeholder-val="{{ true }}"><span class="pc-idx">{{ ev.card.rank }}<small>{{ ev.card.suit }}</small></span><span class="pc-idx b">{{ ev.card.rank }}<small>{{ ev.card.suit }}</small></span><span class="pc-mid"><span class="pc-r">{{ ev.card.rank }}</span>{{ ev.card.suit }}</span></sc-if><sc-if value="{{ ev.card.isJoker }}" hint-placeholder-val="{{ false }}"><span class="pc-jkw">JOKER</span></sc-if></div>
     <div style="font-family:'Noto Sans JP',sans-serif;font-size:76px;line-height:1;font-feature-settings:'tnum';">{{ ev.after }}</div>
     <div style="font-size:14px;color:#b9b4b2;">{{ ev.before }} に {{ ev.cardName }}（{{ ev.head }}）で101を超えました</div>
     <div style="font-size:26px;">{{ resName }} さんの負け</div>
     <div style="padding-top:12px;border-top:1px solid rgba(243,242,242,.16);width:100%;font-size:14px;color:#d7d3d3;">勝ち：{{ winners }}</div>
   </sc-if>
   <sc-if value="{{ isWin }}" hint-placeholder-val="{{ false }}">
-    <div style="width:84px;height:120px;border-radius:6px;background:#f3f2f2;color:#7d5411;display:grid;place-items:center;font-family:'Noto Sans JP',sans-serif;font-size:18px;letter-spacing:.1em;">JOKER</div>
+    <div class="pc pc-md pc-jk"><span class="pc-jkw">JOKER</span></div>
     <div style="font-size:14px;color:#b9b4b2;">合計100でジョーカー</div>
     <div style="font-size:30px;color:#e1ad66;">{{ resName }} さんの<br>一人勝ち</div>
   </sc-if>
@@ -1051,7 +1077,7 @@ class Component extends DCLogic {
     const s=this.state,g=s.g,set=o=>()=>this.setState(o);
     const gold='#e1ad66',line='rgba(243,242,242,.16)';
     const o=optsOf(g),inRoom=s.phase==='room'&&!!g,offs=offList(o);
-    const cardOf=c=>c?{rank:c.rank==='JK'?'JOKER':c.rank,suit:c.suit,color:c.color,isJoker:c.rank==='JK',notJoker:c.rank!=='JK',short:short(c.rank,o)}:{};
+    const cardOf=c=>c?{rank:c.rank==='JK'?'JOKER':c.rank,suit:c.suit,color:c.color,isJoker:c.rank==='JK',notJoker:c.rank!=='JK',cls:c.rank==='JK'?'pc-jk':(c.suit==='♥'||c.suit==='♦')?'pc-red':'pc-ink',short:short(c.rank,o)}:{};
     const players=g?g.players:[];
     const meIdx=players.findIndex(p=>p.id===this.me),meP=players[meIdx];
     const playing=!!g&&g.status==='playing';
@@ -1064,7 +1090,7 @@ class Component extends DCLogic {
     const chCard=s.localChoice?s.localChoice.card:(myTurn&&g.pending?g.pending.card:null);
     const total=g?g.total||0:0;
     const opts=chCard?choicesFor(chCard.rank,o).map(v=>{const num=typeof v==='number',a=num?Math.max(0,total+v):total;return{label:num?(v>0?'+':'−')+Math.abs(v):({pass:'パス',skip:'スキップ',reverse:'リバース'}[v]),result:!num?({pass:'合計そのまま '+total,skip:'次の人を飛ばす・合計 '+total,reverse:'逆回りに・合計 '+total}[v]):'合計 → '+(a>101?a+'（101超え＝負け）':a===101?'101 → 0に戻る':String(a)),pick:()=>{if(s.localChoice)this.act({type:'play',idx:s.localChoice.idx,val:v});else this.act({type:'choose',val:v});this.setState({localChoice:null,sel:null});}};}):[];
-    const hand=meP&&meP.hand?meP.hand.map((c,i)=>({...cardOf(c),lift:s.sel===i?'-12px':'0',ring:s.sel===i?gold:'rgba(32,31,29,.25)',tap:()=>this.setState({sel:s.sel===i?null:i})})):[];
+    const hand=meP&&meP.hand?meP.hand.map((c,i)=>({...cardOf(c),lift:s.sel===i?'-12px':'0',ring:s.sel===i?gold:'transparent',tap:()=>this.setState({sel:s.sel===i?null:i})})):[];
     const selCard=meP&&s.sel!=null?meP.hand[s.sel]:null;
     const ev=g&&g.ev;
     const res=g&&g.result;
