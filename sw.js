@@ -1,7 +1,7 @@
 // The game needs Firebase to play, so this worker only makes the page open fast and still open offline.
 // Own files: network first, so a new deploy shows up on the next launch; the cache is the offline fallback.
 // Versioned third-party files (Firebase SDK, Google Fonts): cache first.
-const CACHE = '101-v5';
+const CACHE = '101-v6';
 const SHELL = ['/', '/js/dc-runtime.js', '/js/vendor/react.production.min.js', '/js/vendor/react-dom.production.min.js', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', e => {
